@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tool_space Structure</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root { --bg: #0d1117; --text: #c9d1d9; --border: #30363d; --hover: #161b22; }
+    body { background: var(--bg); color: var(--text); font-family: 'SF Mono', 'Fira Code', monospace; padding: 2rem; margin: 0; }
+    .tree { line-height: 1.6; }
+    .node { cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+    .node:hover { background: var(--hover); }
+    .children { margin-left: 1.25rem; border-left: 1px solid var(--border); padding-left: 0.5rem; }
+    .icon { margin-right: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+
+    // 👇 Injected by Python CLI
+    const TREE_DATA = {
+  "name": "tool_space",
+  "type": "folder",
+  "children": [
+    {
+      "name": ".qwen",
+      "type": "folder",
+      "children": [
+        {
+          "name": "settings.json",
+          "type": "file"
+        },
+        {
+          "name": "settings.json.orig",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "name": "assets",
+      "type": "folder",
+      "children": [
+        {
+          "name": "output",
+          "type": "folder",
+          "children": [
+            {
+              "name": "2025 Urdu Exam Audio",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "2025 Urdu Exam Audio_001.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_002.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_003.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_004.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_005.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_006.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_007.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_008.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_009.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_010.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_011.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_012.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_013.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_014.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_015.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_016.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_017.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_018.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_019.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_020.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_021.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_022.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_023.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_024.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_025.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_026.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_027.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_028.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_029.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_030.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_031.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_032.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_033.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_034.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_035.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_036.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_037.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_038.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_039.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_040.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_041.mp3",
+                  "type": "file"
+                },
+                {
+                  "name": "2025 Urdu Exam Audio_042.mp3",
+                  "type": "file"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "2025 Urdu Exam Audio.mp3",
+          "type": "file"
+        },
+        {
+          "name": "example.mp3",
+          "type": "file"
+        },
+        {
+          "name": "example.txt",
+          "type": "file"
+        },
+        {
+          "name": "output.html",
+          "type": "file"
+        },
+        {
+          "name": "tool_space-structure.html",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "name": "audio_splitter",
+      "type": "folder",
+      "children": [
+        {
+          "name": ".git",
+          "type": "folder",
+          "children": [
+            {
+              "name": "hooks",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "applypatch-msg.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "commit-msg.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "fsmonitor-watchman.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "post-update.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "pre-applypatch.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "pre-commit.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "pre-merge-commit.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "pre-push.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "pre-rebase.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "pre-receive.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "prepare-commit-msg.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "push-to-checkout.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "sendemail-validate.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "update.sample",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "info",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "exclude",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "logs",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "refs",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "heads",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "name": "main",
+                          "type": "file"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "remotes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "name": "origin",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "name": "main",
+                              "type": "file"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "HEAD",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "objects",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "00",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "9813357d58a19d626cd01985b58a304d700620",
+                      "type": "file"
+                    },
+                    {
+                      "name": "ad23584b0fffcfa8214a72d9cdf874bc495995",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "03",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "3f09509ec5254c0c5fbaf380ad2641580cfb42",
+                      "type": "file"
+                    },
+                    {
+                      "name": "9fb709e2808d6be972c03dd5214004a610ed99",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "07",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "994be347a48ea40612771dfa0bfd53fe339dcc",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "08",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "2464097a220515a8587d97f7313bbb8b7be7e1",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "10",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "7a1d5187d3d5b2f09cbe01b6f7154b3b097c93",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "11",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "4ff2b42185aaf837922226fe81a111712c7c45",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "13",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "e77f8ef8e111b380973e7f7c6c6f659d89f3c6",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "14",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "2f33462321269d75fe3777bccae512fc0fd4b7",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "16",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "b285ae5b2d3d143d1eb8ec28cec8e04034a0eb",
+                      "type": "file"
+                    },
+                    {
+                      "name": "edf991b472d88b6fb8b589ae2385025a097efe",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "17",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "34197470b43f7b97999d43caa74dc2dcb0fe5c",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "18",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "95459fc8dbce6df0635de33e141815406db0b3",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "19",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "8dffe8deadc4615d71c5cf83410fe18425ae6e",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "1b",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "320aa33557cea097b44a4f09ba42e03df5c1e7",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "1c",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "4a55f7fc121de37d6ca78f0146b29873c3ce6d",
+                      "type": "file"
+                    },
+                    {
+                      "name": "72031fa11ff13e335443b64fbe7bc10ead04e0",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "1d",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "0f38b54264da20a36ccec7225750949e311d2f",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "20",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "4a7483a1e953fa64389cf028fc187aa7da5465",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "21",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "8d1da505961ead8971ac0177a5488ac46c0265",
+                      "type": "file"
+                    },
+                    {
+                      "name": "d8ad31f92f4549c51ffd1047fa504dbf0a6365",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "23",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "cc40c953883885468ec901b394e8a036346ea4",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "25",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "844c6bf95b3952a6e9c51eec12ba7b4a4647f2",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "27",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "0b9828e2eef099b38e5b4bbd2d21155628c522",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "29",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "a0da207444c4df5d0fccfc37429686e93a715b",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "2e",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "3e6c7b0e94c4952e9e5e5210a12d2d3c703816",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "34",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "3b7ab2197184fe40535def6dd527f16dc28f1c",
+                      "type": "file"
+                    },
+                    {
+                      "name": "f9f6ab9ecda979b060398500c97a1211437ac8",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "3b",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "46fea53f3be6962ef48346e3aacd1b0e1d82d2",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "3d",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "b09c5aee8b8d8be31440e6c81aee79286c5808",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "40",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "16634579e46aabd63e99b8f055a2b1103fc8e7",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "42",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "5875903bdb213a2cec83c208a15bf0838d3b5b",
+                      "type": "file"
+                    },
+                    {
+                      "name": "e7ba1a3eb5bf0af8ec932ed85c96a5e4f9f52c",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "43",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "a2755433f99ccfa859a35ae2d51fe753d2fa8e",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "47",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "18abfc7e731335a2b549dc56115bf4ce2d4b6e",
+                      "type": "file"
+                    },
+                    {
+                      "name": "b213083f5f57c379fd95995143607f8284abc7",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "4a",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "c1a15aeb15d5885b6d37008065441828b5a53f",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "4e",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "53f5b3735ca90e9255b1b20e29d9cc981db71a",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "52",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "d1daa683a326fcdcda864e3f4cea589e13cc2c",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "54",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "0f9f66098406635b18791010379b0bc3768e7c",
+                      "type": "file"
+                    },
+                    {
+                      "name": "31e5256d7be7d9490ac6399c0e1d6d4ca9d170",
+                      "type": "file"
+                    },
+                    {
+                      "name": "38f9694a4d184834f486c631f17b26c77fb6ad",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "55",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "1bc79de8ffa2dd7e84fdc3daa586ef203cbe18",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "56",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "bc35348a378890a351061d5cc7fad52ca020ce",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "5a",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "f3df2eedb22e3cacd884a44bfaa9de2a72c918",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "5b",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "ff70bfd69ade4be2656f00d6829d560d473862",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "5c",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "2d0cf0577b5ecfefe6e3f1c5dd0abd2702be56",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "62",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "0f32abfb1a8097c997ab79634a0edca240b574",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "63",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "e57e021b740ace5da2eaa3becf8ccdba86d61a",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "65",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "309673b6873e2a33b4bb50ed21c6202d3b4302",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "67",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "fd41506958a64c7987ae6cefae593742a32919",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "6c",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "a9924ac4f6a3e05ec2a22dce54abc1f3820bf4",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "6d",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "6be94627747c28bf4f99b98236deb986af1376",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "74",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "24c8ca35d5a7991e199a47581addafba388a5d",
+                      "type": "file"
+                    },
+                    {
+                      "name": "25efb08201345c8a07ab7c3d524e9f7fe7a898",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "76",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "3cac79c3c12c61a45da354ae2c7f59c0e5751b",
+                      "type": "file"
+                    },
+                    {
+                      "name": "e9310c158f42c4ad12a3fe6b79d3a455686053",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "78",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "50a6351e4492fa10cf64b10b11e9070e62b8db",
+                      "type": "file"
+                    },
+                    {
+                      "name": "e685086be7c3c2502c4648fe3df5145388782e",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "81",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "47e2145fe0e17af237a86d6c7df7685754d8ef",
+                      "type": "file"
+                    },
+                    {
+                      "name": "cef3e731886f2b532d455bf964e22fa62074e4",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "82",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "0ca0d6e8e8abeace97648592061b3c3fd64edd",
+                      "type": "file"
+                    },
+                    {
+                      "name": "ed32a0cdefa2771c3fa974e59dc4fc124b2594",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "86",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "345714ffec3817034a9130117ad3738e9b274e",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "87",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "80303222f7b45dc2bc3e3d8537f37130949dcf",
+                      "type": "file"
+                    },
+                    {
+                      "name": "c778ca42a3ce4a607342cde482ebaa1bd74d0f",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "89",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "6a1c22b40fc74727092136b2058d5c09d7d021",
+                      "type": "file"
+                    },
+                    {
+                      "name": "c8088a666ade844b2ae2c1c5dd7414656d90f7",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "8d",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "5308d526de6f5055ed5e92039282c1c1eeb4f8",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "93",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "e270913cf0dc36d3052eb8a3a91b6a17a0215f",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "9d",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "901f2a455a8ab855d97d286e6b8d93bb2836ba",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "a0",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "fc21b7654a7ce185db90fe24ac17743f7e9a71",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "a1",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "c229d2b171e1646d74b45e736102748bc7615e",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "a5",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "d2f24c8e79ec688156029cfca132b143b1501a",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "a7",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "60f3cef9c223005de4f7d49f1f24755ab66307",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "a8",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "55131fc21c43ce257f4d6b93fa3a9935533182",
+                      "type": "file"
+                    },
+                    {
+                      "name": "737ad1fa7e0b60cdcf6cae7186869fc2c7ba29",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "aa",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "15ef0ee09d05803a30a1910f133c34bbe3628d",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "ac",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "89fbb9aacd66c96eb4a91aee06045a1973e2b9",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "ad",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "5c250005ed69d4b8e6515319f5ea4459c02251",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "b0",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "116491309ce866ba0b83bf588e8680abb9ea0b",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "b8",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "b9888e911c952c015f51694639732bc105f682",
+                      "type": "file"
+                    },
+                    {
+                      "name": "f7c97a83406fb277566d7212bdd7907957de2e",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "b9",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "3061548abf3d5101829aa66dab728db3afd91b",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "c0",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "9f1b4baab1061c9c5c42ed8b507827af3c7417",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "c1",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "7bbe23f18d1916d5e69f95b31752d59860f49b",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "c2",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "54c9f79965c6222f0ac78705a15b4a044af903",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "ca",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "3a68666cdb7ce71843e64b1adb2974b75b1304",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "cc",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "af1d28fb157f69e75e2ddd22c9ecf076d7ed52",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "ce",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "2046f0a2d5d0a3c4bf459f303bd12b42ad2243",
+                      "type": "file"
+                    },
+                    {
+                      "name": "897acae9a7875e1fc2f904f67f2243a191658a",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "cf",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "8821b1cfd429fe3d7ea242402d45b6b5ef4c4c",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "d2",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "80abf463b81743e4c9f0a007ef76ec81c5b0be",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "d3",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "b0f615672af5b2fa358d657fa3d6d868b1e9f7",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "d4",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "89e534ca239d6516baf9bfd85320587e18c89a",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "d9",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "874905ecabb4de63842beb2eaa24c4ab8f7018",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "db",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "2a08b13c20b292e0e87689148e48b9b06c4829",
+                      "type": "file"
+                    },
+                    {
+                      "name": "30f12923bf06bd03b1cbe428e60cee78f73284",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "de",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "82dc891a9deb4c0a2560972594e848199b72a2",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "e1",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "db3f7a9242b8beee264d2e7a7a07bc382e3961",
+                      "type": "file"
+                    },
+                    {
+                      "name": "f43897a0eb7edbd625310c0f4ff816b61dd7b3",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "e6",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "9de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "e9",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "004612d8e22416770c373fc3a119c2857699a4",
+                      "type": "file"
+                    },
+                    {
+                      "name": "a2c069df4b1fec061f3b13b7defaff75a347d1",
+                      "type": "file"
+                    },
+                    {
+                      "name": "c884c44acbe82ff2d509c555f23b4a2bfb9be5",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "ea",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "cff054035b9cdf59027108db9e73a1c5f89c20",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "ed",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "6e2c9f0898388431b1b662f85daa579563df2f",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "f1",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "3541851801aafc25dec42e52cb4791ffa6e3d1",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "f3",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "bf6365b9bbe44ebef688839de67c8182d77a93",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "f4",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "9cad2e37b80ed9b23a8dcbc1c409fa470c7a2d",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "f5",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "fa3fe3dc48ba0f513dd27b14e8785969921d4d",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "f9",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "6b356f20043823c4b4631354995a36e6bca1ff",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "fa",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "6807a0688d58a697cd4b35f71e5ea65a1d5262",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "fb",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "09818f1f97e0baadcff77f7135292acd90ffec",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "fc",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "7a962d81b5eaa92ceeea4b3047d89c22ef516f",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "fe",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "c7e63d52eb920b76230d991762ce015aff9b76",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "info",
+                  "type": "folder",
+                  "children": []
+                },
+                {
+                  "name": "pack",
+                  "type": "folder",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "refs",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "heads",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "main",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "remotes",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "origin",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "name": "main",
+                          "type": "file"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "tags",
+                  "type": "folder",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "COMMIT_EDITMSG",
+              "type": "file"
+            },
+            {
+              "name": "config",
+              "type": "file"
+            },
+            {
+              "name": "description",
+              "type": "file"
+            },
+            {
+              "name": "HEAD",
+              "type": "file"
+            },
+            {
+              "name": "index",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": ".github",
+          "type": "folder",
+          "children": [
+            {
+              "name": "workflows",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "build-release.yml",
+                  "type": "file"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": ".idea",
+          "type": "folder",
+          "children": [
+            {
+              "name": "inspectionProfiles",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "profiles_settings.xml",
+                  "type": "file"
+                },
+                {
+                  "name": "Project_Default.xml",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": ".gitignore",
+              "type": "file"
+            },
+            {
+              "name": "audio_splitter.iml",
+              "type": "file"
+            },
+            {
+              "name": "misc.xml",
+              "type": "file"
+            },
+            {
+              "name": "modules.xml",
+              "type": "file"
+            },
+            {
+              "name": "vcs.xml",
+              "type": "file"
+            },
+            {
+              "name": "workspace.xml",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": "assets",
+          "type": "folder",
+          "children": [
+            {
+              "name": "docs",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "img.png",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "icons",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "logo.png",
+                  "type": "file"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "core",
+          "type": "folder",
+          "children": [
+            {
+              "name": "__pycache__",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "__init__.cpython-314.pyc",
+                  "type": "file"
+                },
+                {
+                  "name": "audio.cpython-314.pyc",
+                  "type": "file"
+                },
+                {
+                  "name": "player.cpython-314.pyc",
+                  "type": "file"
+                },
+                {
+                  "name": "splitter.cpython-314.pyc",
+                  "type": "file"
+                },
+                {
+                  "name": "transcriber.cpython-314.pyc",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "__init__.py",
+              "type": "file"
+            },
+            {
+              "name": "audio.py",
+              "type": "file"
+            },
+            {
+              "name": "player.py",
+              "type": "file"
+            },
+            {
+              "name": "splitter.py",
+              "type": "file"
+            },
+            {
+              "name": "transcriber.py",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": "ui",
+          "type": "folder",
+          "children": [
+            {
+              "name": "__pycache__",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "__init__.cpython-314.pyc",
+                  "type": "file"
+                },
+                {
+                  "name": "controls_bar.cpython-314.pyc",
+                  "type": "file"
+                },
+                {
+                  "name": "input_panel.cpython-314.pyc",
+                  "type": "file"
+                },
+                {
+                  "name": "main_window.cpython-314.pyc",
+                  "type": "file"
+                },
+                {
+                  "name": "waveform_widget.cpython-314.pyc",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "__init__.py",
+              "type": "file"
+            },
+            {
+              "name": "controls_bar.py",
+              "type": "file"
+            },
+            {
+              "name": "input_panel.py",
+              "type": "file"
+            },
+            {
+              "name": "main_window.py",
+              "type": "file"
+            },
+            {
+              "name": "waveform_widget.py",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": "utils",
+          "type": "folder",
+          "children": [
+            {
+              "name": "__pycache__",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "__init__.cpython-314.pyc",
+                  "type": "file"
+                },
+                {
+                  "name": "time_format.cpython-314.pyc",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "__init__.py",
+              "type": "file"
+            },
+            {
+              "name": "time_format.py",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": ".gitignore",
+          "type": "file"
+        },
+        {
+          "name": "AGENT_INSTRUCTIONS.md",
+          "type": "file"
+        },
+        {
+          "name": "build.spec",
+          "type": "file"
+        },
+        {
+          "name": "INSTALL.md",
+          "type": "file"
+        },
+        {
+          "name": "LICENSE.md",
+          "type": "file"
+        },
+        {
+          "name": "main.py",
+          "type": "file"
+        },
+        {
+          "name": "README.md",
+          "type": "file"
+        },
+        {
+          "name": "requirements.txt",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "name": "folder_visualiser",
+      "type": "folder",
+      "children": [
+        {
+          "name": ".idea",
+          "type": "folder",
+          "children": [
+            {
+              "name": "inspectionProfiles",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "profiles_settings.xml",
+                  "type": "file"
+                },
+                {
+                  "name": "Project_Default.xml",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": ".gitignore",
+              "type": "file"
+            },
+            {
+              "name": "folder_visualiser.iml",
+              "type": "file"
+            },
+            {
+              "name": "misc.xml",
+              "type": "file"
+            },
+            {
+              "name": "modules.xml",
+              "type": "file"
+            },
+            {
+              "name": "workspace.xml",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": "core",
+          "type": "folder",
+          "children": [
+            {
+              "name": "__pycache__",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "__init__.cpython-314.pyc",
+                  "type": "file"
+                },
+                {
+                  "name": "generate.cpython-314.pyc",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "__init__.py",
+              "type": "file"
+            },
+            {
+              "name": "generate.py",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": "AGENT_INSTRUCTIONS.md",
+          "type": "file"
+        },
+        {
+          "name": "current_dir_visualization.html",
+          "type": "file"
+        },
+        {
+          "name": "LICENSE.md",
+          "type": "file"
+        },
+        {
+          "name": "main.py",
+          "type": "file"
+        },
+        {
+          "name": "README.md",
+          "type": "file"
+        },
+        {
+          "name": "requirements.txt",
+          "type": "file"
+        },
+        {
+          "name": "test_visualization.html",
+          "type": "file"
+        },
+        {
+          "name": "tool_space-structure.html",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "name": "png_to_ico",
+      "type": "folder",
+      "children": [
+        {
+          "name": ".git",
+          "type": "folder",
+          "children": [
+            {
+              "name": "hooks",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "applypatch-msg.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "commit-msg.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "fsmonitor-watchman.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "post-update.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "pre-applypatch.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "pre-commit.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "pre-merge-commit.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "pre-push.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "pre-rebase.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "pre-receive.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "prepare-commit-msg.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "push-to-checkout.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "sendemail-validate.sample",
+                  "type": "file"
+                },
+                {
+                  "name": "update.sample",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "info",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "exclude",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "logs",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "refs",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "heads",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "name": "main",
+                          "type": "file"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "remotes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "name": "origin",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "name": "main",
+                              "type": "file"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "HEAD",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": "objects",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "02",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "3d528e76e388864cd01248fa64b96fd57abf0e",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "3c",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "b03d375c28d0cc83008ec709022214b9335e05",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "42",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "fe024194ea65aff3e92b7bb70055ce630f3e62",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "5e",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "9204c047b6cb38341ba6a9f8544a1ea42ccec9",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "72",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "3ef36f4e4f32c4560383aa5987c575a30c6535",
+                      "type": "file"
+                    },
+                    {
+                      "name": "c2f6fe0f3c78ad6870607663e839af1974cb93",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "8c",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "4b79b2fbc70f827388ff701fe81a8a3018586f",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "a0",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "7397e238c9f46ac65132a16404bb84f9d0cf04",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "a4",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "37ec30f2669c3e21877a10245f1e9d8a2f5035",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "c7",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "e63dd8a37d7dce6a7dfb06c5982911443a0d16",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "d6",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "8f30ad329287ac1ae29a727fe66afbb8006337",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "db",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "8045437b81b94f43cbe89794da7c18fa302d1d",
+                      "type": "file"
+                    },
+                    {
+                      "name": "9c5c52b7df8737214066f2f787bc4a5e887cfe",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "e6",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "9de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "ea",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "9ee084326069121366e44b0406d476db4a6e82",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "fc",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "20ced42a86d0bc3733eec4435a033ce4891ed0",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "info",
+                  "type": "folder",
+                  "children": []
+                },
+                {
+                  "name": "pack",
+                  "type": "folder",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "refs",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "heads",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "main",
+                      "type": "file"
+                    }
+                  ]
+                },
+                {
+                  "name": "remotes",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "name": "origin",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "name": "main",
+                          "type": "file"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "tags",
+                  "type": "folder",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "COMMIT_EDITMSG",
+              "type": "file"
+            },
+            {
+              "name": "config",
+              "type": "file"
+            },
+            {
+              "name": "description",
+              "type": "file"
+            },
+            {
+              "name": "HEAD",
+              "type": "file"
+            },
+            {
+              "name": "index",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": ".idea",
+          "type": "folder",
+          "children": [
+            {
+              "name": "inspectionProfiles",
+              "type": "folder",
+              "children": [
+                {
+                  "name": "profiles_settings.xml",
+                  "type": "file"
+                },
+                {
+                  "name": "Project_Default.xml",
+                  "type": "file"
+                }
+              ]
+            },
+            {
+              "name": ".gitignore",
+              "type": "file"
+            },
+            {
+              "name": "misc.xml",
+              "type": "file"
+            },
+            {
+              "name": "modules.xml",
+              "type": "file"
+            },
+            {
+              "name": "png_to_ico.iml",
+              "type": "file"
+            },
+            {
+              "name": "vcs.xml",
+              "type": "file"
+            },
+            {
+              "name": "workspace.xml",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": "core",
+          "type": "folder",
+          "children": [
+            {
+              "name": "__init__.py",
+              "type": "file"
+            },
+            {
+              "name": "converter.py",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": "ui",
+          "type": "folder",
+          "children": [
+            {
+              "name": "__init__.py",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "name": ".gitignore",
+          "type": "file"
+        },
+        {
+          "name": "AGENT_INSTRUCTIONS.md",
+          "type": "file"
+        },
+        {
+          "name": "CLAUDE.md",
+          "type": "file"
+        },
+        {
+          "name": "LICENSE.md",
+          "type": "file"
+        },
+        {
+          "name": "main.py",
+          "type": "file"
+        },
+        {
+          "name": "README.md",
+          "type": "file"
+        },
+        {
+          "name": "requirements.txt",
+          "type": "file"
+        }
+      ]
+    }
+  ]
+};
+
+    const TreeNode = ({ data }) => {
+      const [open, setOpen] = useState(true);
+      const isFolder = data.type === "folder";
+
+      return (
+        <div className="tree">
+          <div className="node" onClick={() => isFolder && setOpen(!open)}>
+            <span className="icon">{isFolder ? (open ? "📂" : "📁") : "📄"}</span>
+            {data.name}
+          </div>
+          {isFolder && open && data.children?.map((child, i) => (
+            <div key={i} className="children">
+              <TreeNode data={child} />
+            </div>
+          ))}
+        </div>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById("root")).render(
+      <TreeNode data={TREE_DATA} />
+    );
+  </script>
+</body>
+</html>
